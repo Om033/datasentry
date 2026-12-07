@@ -1,3 +1,5 @@
+﻿[![DataSentry CI](https://github.com/Om033/datasentry/actions/workflows/ci.yml/badge.svg)](https://github.com/Om033/datasentry/actions/workflows/ci.yml)
+
 
 # DataSentry
 
@@ -75,3 +77,4 @@ Released under the MIT License.
 ## Dashboard Preview
 
 ![DataSentry Dashboard](docs/dashboard.png)
+
