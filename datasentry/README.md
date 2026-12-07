@@ -18,6 +18,8 @@ DataSentry helps developers, data scientists, and students identify potential da
 - Markdown reports
 - Interactive-free, standalone HTML dashboards
 - Automated testing
+- Dataset health scoring (0-100)
+- Automatic data quality recommendations
 
 ## Installation
 
@@ -60,7 +62,6 @@ python -m pytest -v
 
 ## Roadmap
 
-- Dataset health scoring
 - Correlation analysis
 - Data leakage warnings
 - Support for additional file formats
@@ -77,4 +78,5 @@ Released under the MIT License.
 ## Dashboard Preview
 
 ![DataSentry Dashboard](docs/dashboard.png)
+
 
