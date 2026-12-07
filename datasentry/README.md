@@ -1,61 +1,77 @@
+
 # DataSentry
 
-**A lightweight dataset health checker for machine-learning projects.**
+An open-source Python toolkit for detecting dataset quality issues before machine learning.
 
-DataSentry inspects CSV files before model training and produces a readable report about missing values, duplicate rows, data types, unique values, numeric ranges, possible outliers, and class balance for a selected target column.
-
-> Status: early-stage MVP. Contributions and issue reports are welcome.
-
-## Why DataSentry?
-Data quality problems can quietly affect model training. DataSentry gives students and developers a quick first-pass audit without requiring a notebook.
+DataSentry helps developers, data scientists, and students identify potential data problems before training their models.
 
 ## Features
-- CSV loading with clear error messages
-- Row/column counts and duplicate-row detection
-- Missing-value counts and percentages
-- Data-type and unique-value summaries
-- Numeric min, median, max, and IQR-based possible-outlier counts
-- Optional target-column class balance
-- Markdown report output
 
-## Quick start
-Requires Python 3.10 or newer.
+- Missing value detection
+- Duplicate row detection
+- Column data type analysis
+- Unique value analysis
+- IQR-based outlier detection
+- Target class distribution analysis
+- Markdown reports
+- Interactive-free, standalone HTML dashboards
+- Automated testing
+
+## Installation
+
+Clone the repository:
 
 ```bash
-python -m venv .venv
-# Windows:
-.venv\\Scripts\\activate
-# macOS/Linux:
-source .venv/bin/activate
-
+git clone https://github.com/Om033/datasentry.git
+cd datasentry
 pip install -r requirements.txt
-python -m datasentry sample_data/example.csv --target outcome --output report.md
 ```
 
-Open `report.md` to view the audit.
+## Usage
 
-## Example
+Generate a Markdown report:
+
 ```bash
-python -m datasentry path/to/data.csv --target label --output audit.md
+python -m datasentry sample_data/example.csv
 ```
 
-## Development
+Generate an HTML dashboard:
+
+```bash
+python -m datasentry sample_data/example.csv --target outcome --format html
+```
+
+## Technology Stack
+
+- Python
+- Pandas
+- HTML
+- CSS
+- Pytest
+
+## Running Tests
+
 ```bash
 pip install -r requirements-dev.txt
-pytest
+python -m pytest -v
 ```
 
-## Limitations
-This is a first-pass diagnostic tool, not a substitute for domain knowledge. IQR outlier flags are only prompts for investigation; they do not prove that a value is erroneous. DataSentry does not modify the source dataset.
-
 ## Roadmap
-- [ ] HTML report output
-- [ ] JSON output for automation
-- [ ] More robust handling of very large files
-- [ ] Optional correlation and leakage-warning checks
+
+- Dataset health scoring
+- Correlation analysis
+- Data leakage warnings
+- Support for additional file formats
+- PyPI distribution
 
 ## Contributing
-Issues, bug reports, documentation improvements, and pull requests are welcome. Please include a small reproducible example when reporting a bug.
+
+Contributions, bug reports, and feature suggestions are welcome.
 
 ## License
-MIT. See [LICENSE](LICENSE).
+
+Released under the MIT License.
+
+## Dashboard Preview
+
+![DataSentry Dashboard](docs/dashboard.png)
