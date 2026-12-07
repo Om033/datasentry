@@ -1,8 +1,7 @@
-from pathlib import Path
+﻿from pathlib import Path
 import pandas as pd
 
 def audit_csv(csv_path, target=None):
-    """Return a structured, read-only quality summary for a CSV file."""
     path = Path(csv_path)
     if not path.is_file():
         raise ValueError(f"File not found: {path}")
@@ -27,6 +26,7 @@ def audit_csv(csv_path, target=None):
             "missing_pct": float(series.isna().mean() * 100),
             "unique": int(series.nunique(dropna=True)),
         }
+
         if pd.api.types.is_numeric_dtype(series):
             clean = series.dropna()
             if not clean.empty:
@@ -37,7 +37,9 @@ def audit_csv(csv_path, target=None):
                     "min": float(clean.min()),
                     "median": float(clean.median()),
                     "max": float(clean.max()),
-                    "possible_outliers": int(((clean < lower) | (clean > upper)).sum()),
+                    "possible_outliers": int(
+                        ((clean < lower) | (clean > upper)).sum()
+                    ),
                 }
         columns.append(item)
 
@@ -61,26 +63,43 @@ def audit_csv(csv_path, target=None):
 
 def render_markdown(result):
     lines = [
-        f"# DataSentry report: {result['file']}", "",
-        "## Dataset overview", "",
+        f"# DataSentry report: {result['file']}",
+        "",
+        "## Dataset overview",
+        "",
         f"- Rows: **{result['rows']}**",
         f"- Columns: **{result['column_count']}**",
-        f"- Duplicate rows: **{result['duplicate_rows']}**", "",
-        "## Column health", "",
+        f"- Duplicate rows: **{result['duplicate_rows']}**",
+        "",
+        "## Column health",
+        "",
         "| Column | Type | Missing | Missing % | Unique | Possible outliers |",
         "|---|---|---:|---:|---:|---:|",
     ]
+
     for col in result["columns"]:
-        outliers = col.get("numeric", {}).get("possible_outliers", "—")
+        outliers = col.get("numeric", {}).get("possible_outliers", "-")
         lines.append(
             f"| {col['name']} | {col['dtype']} | {col['missing']} | "
             f"{col['missing_pct']:.1f}% | {col['unique']} | {outliers} |"
         )
+
     if result["target"] is not None:
-        lines += ["", f"## Class balance: `{result['target']}`", "",
-                  "| Class | Rows |", "|---|---:|"]
+        lines += [
+            "",
+            f"## Class balance: `{result['target']}`",
+            "",
+            "| Class | Rows |",
+            "|---|---:|",
+        ]
         for item in result["class_balance"]:
             lines.append(f"| {item['label']} | {item['count']} |")
-    lines += ["", "> Outlier counts are IQR-based flags for investigation, not proof of bad data.",
-              "DataSentry does not modify the input file.", ""]
+
+    lines += [
+        "",
+        "> Outlier counts are IQR-based flags for investigation, not proof of bad data.",
+        "DataSentry does not modify the input file.",
+        "",
+    ]
     return "\n".join(lines)
+
